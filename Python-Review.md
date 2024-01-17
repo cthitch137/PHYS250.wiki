@@ -3,7 +3,7 @@ Reviewing the basic python skills as a warmup.
 [Python Intro](https://colab.research.google.com/drive/1nqStBQur00uAppO5ODkfp4vDAuWecLdM#scrollTo=LqxZCaQWIgCv)
 
 Made this function that that demonstrates the skills learned
-"""
+```python
 def luckyseven(test_number):
   """ Check if the input number is 7 (input should be between 1 and 10) """
   #test_number = int(input("enter a number between 1 and 10\n"))
@@ -28,3 +28,4 @@ def luckyseven(test_number):
   else:
     print(f"{test_number} is not correct, try again.")
     return 0
+```
