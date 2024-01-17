@@ -16,6 +16,7 @@ def luckyseven(test_number):
   # if number is less than 1, then reject input
   elif test_number < 1:
     print(f"I refuse to accept {test_number}, its a number less than 1. Try again.")
+"""
     return -99
 
   # if the user enters 7, print "lucky guess"
