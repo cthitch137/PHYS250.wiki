@@ -163,7 +163,7 @@ Also, if you have the ability to rotate the plot around, then you can see more t
 ## Custom Plot
 The last exercise was to make a plot of our own (or go onto matlab's website and replicate one).
 
-I chose to do a plot of a frequency. It essentially mimics a frequency wave with "chirps" in it. These are essentially random blips within the frequency wave that can be viewed using this code:
+I chose to do a plot of a frequency. It essentially mimics a frequency wave with "chirps" in it. These are essentially random blips within the frequency wave that can be viewed using the code below. Later they also added noise to more closely replicate a frequency wave, otherwise it would resemble a flat line. Then by utilizing subplots, they plotted the signal vs the "actual" frequency waves. This is to better show the data compared to what you would be receiving. From there, they simply plot the data and add titles to the axes.
 ```
 np.random.seed()
 
