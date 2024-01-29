@@ -19,7 +19,9 @@ Here we simply needed to determine if these two variables were equal in value. Y
 
 `
 x = "00000000000000000000000000000000000000000000000000"
+
 y = "00000000000000000000000000000000000000000000O00000"
+
 if x == y:
   print('The lists are identical')
 else:
