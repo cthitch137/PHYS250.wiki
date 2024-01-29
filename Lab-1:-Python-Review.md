@@ -2,7 +2,7 @@
 The overall goal of this lab was to develop or resharpen our python skills. This was done by solving various problems that required certain aspects of python programming to complete. Each aspect is an important concept such as utilizing functions and conditionals to accomplish specific tasks. This lab also touched on a written portion to learn how to write in latex to make organized equations.
 
 # Overview
-By using a given notebook, we had to test our python skills through multiple scenarios regarding conditionals and loops, functions, then finally plotting. 
+By using a given notebook, we had to test our python skills through multiple scenarios regarding conditionals and loops, functions, then finally plotting. Each aspect is used very often within python, and coding in general. By learning each of these and allow for a smooth experience while coding. If mastered, these skills can make other tasks easier whether its data management, calculations or proofs, etc. Especially in this class, it is important that these skills are understood at least at the basic level in order to succeed in future assignments.
 
 ## Conditionals and Loops
 Here we had to determine whether or not two variables were equal or not in a couple of ways.
