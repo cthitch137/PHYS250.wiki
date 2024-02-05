@@ -49,11 +49,11 @@ ax.grid(True)
 
 ax.set_title("A line plot on a polar axis", va='bottom')
 plt.show()
-
+```
 ![image](https://github.com/cthitch137/PHYS250/assets/135170060/957aa2f7-a74d-4ef9-bd57-5b8d92a41118)
 
 ![image](https://github.com/cthitch137/PHYS250/assets/135170060/cdd5c375-ffc1-4652-b0af-45035671821d)
-```
+
 
 ## Importing Images
 This is important if you have an image on your computer or somewhere and want to display it in the notebook. One way of going about it is by uploading through `files.upload()` or you can use `!wget` and then a web address to download it. Then you can simply use:
