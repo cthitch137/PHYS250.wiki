@@ -1,7 +1,7 @@
 # Background
 For this lab there were several terms that we need to be familiar with, first of which is an ordinary differential equation. An ODE is a differential equation where there is a single independent variable being solved for. Then according to its name, there is at least one function and a derivative(s) of that function. After figuring out the solution to the equation, we could make an approximation using the Taylor Expansion. This allows you to make a very close guess as to what the answer is using a Riemann Sum, of which also uses the functions derivatives. Not only that, but we used Euler's Method, another way of utilizing the functions derivatives. This uses a linear approximation to calculate short tangent distances to solve an initial value problem.
 
-## Application
+## Application of Methods
 In this lab, we were trying to find the radioactive decay of nuclei from Uranium 235. To do this we could solve analytically, or apply Euler's method. The reason why we did this, is because the amount of remaining nuclei changes over a period of time. This results in a rapidly changing slope that can be observed the longer you record data on the nuclei. Below is the equation used to describe the amount of nuclei leftover as time goes on.
 
 $$\frac{dN}{dt} = - \frac{N}{\tau}$$
