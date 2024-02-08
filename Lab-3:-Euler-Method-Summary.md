@@ -108,7 +108,7 @@ In this graph, you will notice that there are other plots using different time s
 
 Similarly to the first part, we used Euler's method to make approximations. However with this application, we compared two instances of velocity of a cyclist. That being said, this will involve forces acting upon an object. We know that Newton's laws play a large role in that exact application.
 
-First we start with Newton's first law, the classic equation: $$F = ma$$ We can rearrange this equation and then solve Newton's second law for acceleration: $$a = \frac{F}{m}$$ $$\frac{dv}{dt}
+First we start with Newton's first law, the classic equation: $$F = ma$$ We can rearrange this equation and then solve Newton's second law for acceleration: $$a = \frac{F}{m}$$ $$\frac{dv}{dt} = \frac{F}{m}$$
 If we change the derivatives to instead be differences we get: $$\frac{\Delta v}{\Delta t} = \frac{F}{m}$$
 $$\frac{v_{i+1} - v_i}{\Delta t} = \frac{F}{m}$$
 Finally, we can solve for $v_{i+1}$ which gives us: $$v_{i+1} = v_i + \frac{F}{m} \Delta t$$
