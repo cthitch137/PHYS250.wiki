@@ -275,6 +275,7 @@ All that is left is to define the initial conditions and plot both lines showing
 It is important to note that $B_2$ needed to be calculated as was not done so in any of the functions since it practically acts as a constant. This was done recalling the equation from earlier, $B_2 = \frac{1}{2}C \rho A$, and used the initial conditions set above.
 
 Now plotting both velocities we get this graph:
+
 ![image](https://github.com/cthitch137/PHYS250/assets/135170060/dd34fe4e-6746-468a-a0a1-15e12a2a6e15)
 
 From this graph we can see that with air resistance, there is a limit to which a cyclist can achieve with these given conditions. So no matter how long or how much power the bicyclist puts in, there is a hard limit to their velocity. This is another application of Euler's method that allows for a comparison between sets of data. Despite it only being an approximation, we have already proven that by increasing the amount of steps taken, the more accurate the method becomes.
