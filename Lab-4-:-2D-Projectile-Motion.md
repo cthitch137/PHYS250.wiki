@@ -112,6 +112,24 @@ We can see the gradual decrease in the velocity which results in a decrease in t
 
 Another question is how the initial angle of the cannon firing the cannonball affects the flight path. I would expect the angle of 45 degrees above the horizontal to be the most efficient, as in having the most distance in the x-direction. 
 
+```python
+theta0_deg = np.arange(15,90,15)
+v = 100
+plt.figure(figsize=(8,8))
+for i in range(len(theta0_deg)):
+  theta = np.radians(theta0_deg)
+  v0x = v * np.cos(theta[i])
+  v0y = v * np.sin(theta[i])
+  t1, x1, y1, vx1, vy1 = calculate(x0, y0, v0x, v0y, dt, myB2, m)
+  plt.plot(x1,y1,label=f'$\Theta_0$ : {theta0_deg[i]}$\degree$')
+
+plt.title('Position of Cannonball at Different Initial Angles')
+plt.xlabel('Distance (m)')
+plt.ylabel('Distance (m)')
+
+plt.legend()
+```
+
 ![image](https://github.com/cthitch137/PHYS250/assets/135170060/bb9b7a53-1446-4cfa-a0cf-c607836285f1)
 
 Here we can see that 75 degrees resulted in the greatest height but the shortest distance, 45 degrees had middle of the road height and the furthest distance, and 15 degrees had the shortest height but middle of the road distance.
