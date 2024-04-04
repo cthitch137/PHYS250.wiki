@@ -333,7 +333,7 @@ plt.ylabel("amplitude")
 
 ![image](https://github.com/cthitch137/PHYS250/assets/135170060/3af4c2f2-e07f-449c-aee2-cbb6b38fea3d)
 
-Though this alone does not show us a lot of information. If we get the frequency spectrum then we can see at what frequency the instrument peaked in it's power. Here you can see an example as to how the value is calculated.
+Although this alone does not show us a lot of information. If we get the frequency spectrum then we can see at what frequency the instrument peaked in it's power. Here you can see an example as to how the value is calculated.
 ```python
 ############
 ## VIOLIN ##
@@ -373,5 +373,6 @@ newnoise = ifft(Ynoise)
 
 # Playing the new signal with the original sample rate
 Audio(data=newnoise, rate=sampleratev)
+```
 
-If we compare the sound of the original file to the file with the noise, it comes out slightly more fuzzy, depending on how much noise you add. Though, adding too much noise is possible as it starts to distort the audio.
+If we compare the sound of the original file to the file with the noise, it comes out slightly more fuzzy, depending on how much noise you add. Though, adding too much noise is possible as it starts to distort the audio. This type of application may not seem necessary but there are good reasons. This could be for simulation purposes and you need to add noise to make it as similar as possible. Sometimes it's not even about adding general noise, but altering the sound in some way to make it sound better.
