@@ -353,7 +353,7 @@ Performing the same calculations for the other three instruments, we can then vi
 
 ![image](https://github.com/cthitch137/PHYS250/assets/135170060/a809705d-4d5c-4591-910e-3bb7a9e41b0f)
 
-From this we see that each instrument have different frequencies from each other. Not only are the frequencies different, but so are the values of the peaks. Violin for example has a relatively small peak compared to the flute which has the highest peak. Then trumpet has several peaks above an amplitude of 5. 
+From this we see that each instrument have different frequencies from each other. Not only are the frequencies different, but so are the values of the peaks. It's important to note that the values for the violin might appear to be small, but the scales on the y-axis is greater than that of the other three instruments. This indicates that the violin has the highest amplitudes, or the greatest power at that frequency than all the other instruments. This kind of analysis is important for something like audio mixing as the frequency range of all these instruments could be overpowering when played at the same time as others.
 <br>
 <br>
 The last exercise was adding noise into an audio file. This was done by taking one of the sound files before, in this case the violin sound file and making a new signal by taking the Fourier transform of the violin signal. Then with that new signal, we can generate random integers based off of it and add it to the maximum amplitude.
