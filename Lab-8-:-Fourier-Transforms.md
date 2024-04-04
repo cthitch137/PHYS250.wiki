@@ -1,5 +1,5 @@
 # Overview
-This lab introduces the concept of Fourier transforms and how they are applied. The idea is that nearly all functions can be described as a summation of sine and cosine functions. The goal is to get an understanding of what a transform through various methods. This lab was broken into two parts, the first being the introduction and the second part moreso breaking it down and applying it.
+This lab introduces the concept of Fourier transforms and how they are applied. The idea is that nearly all functions can be described as a summation of sine and cosine functions. The goal is to get an understanding of Fourier transforms through various application methods. This lab was broken into two parts, the first being the introduction and the second part moreso breaking it down and applying it.
 
 # Part 1
 ## Summing Cosine Functions
