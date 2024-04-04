@@ -202,4 +202,176 @@ When plotting this, it made the plot more clear when setting the limit on the x-
 
 ![image](https://github.com/cthitch137/PHYS250/assets/135170060/a7f08df9-5700-441a-9272-9c542be7e3ef)
 
-From this graph we get that the piano's frequency peaks somewhere between 9-10 Watts at around 500 Hz which is close to a B just after middle C. There are other peaks occurring afterwards but are significantly smaller. As for the trumpet, we get peaks at 1.4 and 1.3 Watts, that being around 1000 Hz and 1600 Hz. That being said, the trumpet peaks at higher frequencies, but doesnt nearly put out as much power. These notes are likely the C above middle C for 1000 Hz, and for 1600 Hz, its likely a G two octaves up. All of these notes are within human hearing range which extends up to about 20 kHz.
+From this graph we get that the piano's frequency peaks somewhere between 9-10 Watts at around 500 Hz which is close to a B just after middle C. There are other peaks occurring afterwards but are significantly smaller. As for the trumpet, we get peaks at 1.4 and 1.3 Watts, that being around 1000 Hz and 1600 Hz. That being said, the trumpet peaks at higher frequencies, but doesn't nearly put out as much power. These notes are likely the C above middle C for 1000 Hz, and for 1600 Hz, its likely a G two octaves up. All of these notes are within human hearing range which extends up to about 20 kHz.
+
+# Part 2
+## Coding Our Own FFT
+Here we created our own version of the discrete Fourier transform. To do this, we created a function that returns the Fourier coefficients. These coefficients, put simply, are components of the input signal. With this, we know that we will need to input an array of amplitudes at discrete time intervals. Then in order to store the coefficients we calculate, we can setup a complex array of zeros that is the length of the number of data points, N / 2 + 1. Then looping over that same range, and again but over the range of the number of data points. This way we can loop over the input amplitudes while looping over time. To compute the coefficient, we can use the equation: $$Y_n = \sum\limits_{m=0}^{N-1} y_m e^{2\pi imn / N}$$
+Below you can see the code used to make this calculation.
+```python
+def dft(y):
+  """
+  PARAMETERS
+  y: array giving amplitude at evenly spaced time intervals
+
+  RETURN
+  c: fourier coefficients
+
+  """
+  # you can copy code from the slides
+  N = len(y)
+
+  c = np.zeros(N//2+1, complex)
+
+  for n in range(N//2+1):
+    for m in range(N):
+      c[n] += y[m] * exp(-2j * pi * m * n/N)
+
+  return c
+```
+Using the cosine waves from the first exercise in the first part of the lab, we can feed those amplitudes into the dft function and compare them with the numpy.rfft function (the difference between rfft and fft being that rfft is only real numbers and excludes imaginary values). 
+<br>
+Here is a graph showing the same cosine waves as before as a visualization.
+![image](https://github.com/cthitch137/PHYS250/assets/135170060/62467ef0-f4ab-4c61-adf9-0dd4c3948cff)
+
+By running these eamplitudes through both dft and fft functions, we get arrays as a result. In order to compare these more easily, we can make a plot of just these values and compare them to each other visually.
+
+```python
+plt.figure(figsize=(12,4))
+
+plt.subplot(1,2,1)
+plt.title("Frequency Spectrum of y using rfft")
+plt.plot(rfft(y))
+
+plt.subplot(1,2,2)
+plt.title("Frequency Spectrum of y using dft")
+plt.plot(dft(y))
+```
+
+![image](https://github.com/cthitch137/PHYS250/assets/135170060/66847a0e-f631-426f-b48c-38f30fe55c8a)
+
+As you can see, these two graphs are identical, meaning, the dft function we made is returning the correct values. So why is this function important? When performing a discrete Fourier transformation, it allows the transformation to scale with the number of data points that are input. This makes it ideal for smaller sets of specific data like a digital signal as opposed to a normal Fourier transformation which is used for continuous signals. As previously stated, its more efficient the smaller the data set is when written this way as large datasets become very resource intensive. For this dataset, it takes the dft function 31.5 milliseconds from start to finish, compared to the fft function at 81.5 microseconds from start to finish.
+
+## The Inverse Fourier Transform
+This process inverses a Fourier transform, taking the signal from its frequency domain and converting it back to time domain. We can test this using the summed cosine wave from the previous exercise. 
+
+```python
+sumwave_fft = fft(sumwave)
+sumwave_ifft = ifft(sumwave_fft)
+
+plt.figure(figsize=(12,4))
+
+plt.plot(t,sumwave, label="Original Sumwave")
+plt.plot(t,sumwave_ifft,'ko',label="ifft of Sumwave")
+
+plt.title('Amplitude versus Time (sec)')
+plt.xlabel('Time (sec)')
+plt.ylabel('Amplitude')
+plt.legend()
+```
+
+![image](https://github.com/cthitch137/PHYS250/assets/135170060/b1f96ca6-d422-499e-be26-21313d2bc465)
+
+As you can see, this graph shows the original summed cosine wave along with the ifft of that summed cosine wave. The results are the same showing that if you have a signal in a frequency domain, you can convert it to the time domain for the original signal. 
+
+## Filtering Noise from an Audio Signal
+Let's say we have an audio signal that has background noise in it. The resulting signal might look something like this.
+
+![image](https://github.com/cthitch137/PHYS250/assets/135170060/c72f2676-f77f-4d3e-aeff-3ccfed039196)
+
+This resembles a cosine function but there is a noticeable interference in the signal. By making a function that filters the noise, we should get back a standard looking cosine wave. To do this, we need to do a Fourier transform on the input signal and find the frequencies. If we then set a max frequency for our signal and say that any frequency that is greater than or equal to that max is equal to zero in that transform, and invert the transform. In code, that looks like this:
+
+```python
+def filter_noise(y,t,fmax=10):
+  # take the fft
+  y_fft = rfft(y)
+  n=len(t)
+  TMAX = (t[1]-t[0])*(n-1)
+  df = 1/TMAX # this is the lowest frequency we can sample
+
+  frequency=np.arange(int(n/2)+1)*df
+  # filter noise - any frequencies above fmax
+  for i in range(len(frequency)):
+    if frequency[i] >= fmax:
+      y_fft[i] = 0
+  # take the ifft of the filtered wave
+  yfiltered = np.fft.irfft(y_fft)
+  # return results
+  return yfiltered
+```
+
+Plotting the new filtered values over the input signal we can see if that solved our problem.
+
+```python
+yfiltered= filter_noise(sumwave, t)
+
+plt.plot(t,sumwave, lw = 1)
+plt.plot(t,yfiltered,lw=4, alpha=0.5)
+```
+![image](https://github.com/cthitch137/PHYS250/assets/135170060/c9a9d5ab-faf7-4777-bc97-98c932099b9e)
+
+From this graph, we see that the new filtered wave is now a standard looking cosine wave as opposed to the cosine wave with the background noise. This is useful for something like sound mixing where certain peaks might sound unpleasant.
+
+## Analyzing .wav Files
+This exercise involves reading in sound files of instruments to then deconstruct the signal into its frequency spectrums. We can compare the amplitude of each instrument and the frequency at which they peak. Below are each of the instrument sound fiels we used. 
+```python
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/piano-C4.wav -O pianoC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/trumpet-C4.wav -O trumpetC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/violin-C4.wav -O violinC4.wav
+!wget https://www.ee.columbia.edu/~dpwe/sounds/instruments/flute-C4.wav -O fluteC4.wav
+```
+Just plotting the amplitude vs time of the Violin, we can see the amplitudes of the instrument within the sound file.
+```python
+N = len(signal)
+T = 1/samplerate
+t = N/samplerate # length of recording
+t_array = np.arange(0,t,T)
+plt.plot(t_array,signal)
+plt.xlabel("time (sec)")
+plt.ylabel("amplitude")
+```
+
+![image](https://github.com/cthitch137/PHYS250/assets/135170060/3af4c2f2-e07f-449c-aee2-cbb6b38fea3d)
+
+Though this alone does not show us a lot of information. If we get the frequency spectrum then we can see at what frequency the instrument peaked in it's power. Here you can see an example as to how the value is calculated.
+```python
+############
+## VIOLIN ##
+############
+sampleratev, signalv = wavfile.read('violinC4.wav')
+Nv = len(signalv)
+Tv = 1/sampleratev
+tv = Nv/sampleratev # length of recording
+tv_array = np.arange(0,tv,Tv)
+
+YV = fft(signalv)
+TMAXv = (Tv)*(Nv-1)
+dfv = 1/TMAXv # this is the lowest frequency we can sample
+vfrequency=np.arange(int(Nv/2)+1)*dfv
+```
+Performing the same calculations for the other three instruments, we can then visualize the amplitudes with their respective frequency spectrum.
+
+![image](https://github.com/cthitch137/PHYS250/assets/135170060/a809705d-4d5c-4591-910e-3bb7a9e41b0f)
+
+From this we see that each instrument have different frequencies from each other. Not only are the frequencies different, but so are the values of the peaks. Violin for example has a relatively small peak compared to the flute which has the highest peak. Then trumpet has several peaks above an amplitude of 5. 
+<br>
+<br>
+The last exercise was adding noise into an audio file. This was done by taking one of the sound files before, in this case the violin sound file and making a new signal by taking the Fourier transform of the violin signal. Then with that new signal, we can generate random integers based off of it and add it to the maximum amplitude.
+```python
+# Making a new signal
+sampleratev, signalv = wavfile.read('violinC4.wav')
+new = fft(signalv)
+
+# Making noise
+nnoise = 15000
+randoms = np.random.randint(low=0,high=len(new),size=nnoise)
+ampmax = 20000
+amps = -ampmax + np.random.random(size=nnoise)*2*ampmax
+Ynoise = new.copy()
+Ynoise[randoms] = amps
+newnoise = ifft(Ynoise)
+
+# Playing the new signal with the original sample rate
+Audio(data=newnoise, rate=sampleratev)
+
+If we compare the sound of the original file to the file with the noise, it comes out slightly more fuzzy, depending on how much noise you add. Though, adding too much noise is possible as it starts to distort the audio.
