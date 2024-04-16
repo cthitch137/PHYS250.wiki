@@ -11,7 +11,7 @@ As for the frequency spectrum itself, we can use the fft function within the num
 # Earthquakes from 1984 to 1986
 We were given a csv datafile containing information on earthquakes with a magnitude greater than 2.5 that occurred between 1984 and 1986. To get the datafile, we simply used "!wget" and then the link to the file. To actually read the table we just used the astropy library and imported the table function. Below you can see an image of the output table.
 
-<img src="https://github.com/cthitch137/PHYS250/assets/135170060/aa36b8ca-5567-414a-b07f-279a67a3430c" width=1300 height=350>
+<img src="https://github.com/cthitch137/PHYS250/assets/135170060/aa36b8ca-5567-414a-b07f-279a67a3430c" width=1500 height=350>
 
 For the purpose of this lab, we only used latitude, longitude, and magnitude (mag). To visualize this table, we can plot the latitude and longitude which should result in an image of the fault lines.
 
