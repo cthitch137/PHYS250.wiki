@@ -168,7 +168,7 @@ for step in stepsizes:
   print(f"When the step size is {step}, the slope is {c[0]:.4f}")
 ```
 
-<img src="https://github.com/cthitch137/PHYS250/assets/135170060/3444953c-7679-4248-b384-8ea6dfa7f38f" width=850 height=450>
+<img src="https://github.com/cthitch137/PHYS250/assets/135170060/3444953c-7679-4248-b384-8ea6dfa7f38f" width=750 height=500>
 
 The top three graphs show the average path and the best fit line for that step size. Though they may not seem different visually, from the y-axis and the slope shown in the label, we can tell that the step size does make some difference. However, it does not change the type of relationship, just the numerical aspect in terms of size. <br>
 
@@ -192,7 +192,7 @@ def randomwalker2d(Nsteps=100,stepsize=1):
   return xpos, ypos
 ```
 
-<img src="https://github.com/cthitch137/PHYS250/assets/135170060/67e62ad2-d16a-45bb-9215-e9e744034220" width=450 height=350>
+<img src="https://github.com/cthitch137/PHYS250/assets/135170060/67e62ad2-d16a-45bb-9215-e9e744034220" width=750 height=550>
 
 As you can see, this is far more chaotic than the one dimensional graph. I decided to model two walkers to show off the new randomness of this function. This is actually the ideal result considering this is the kind of motion we are trying to model. When it comes to modelling the path of particles, its likely to see something like this considering a particle's path can be easily influenced depending on the medium its travelling through. <br>
 
@@ -336,11 +336,11 @@ def Brownian(Nsteps=100, stepsize=1, length = 10):
 
 Since all we changed were the bounds of the space the particle can occupy, there isn't much visible difference between this plot and the last one.
 
-<img src="https://github.com/cthitch137/PHYS250/assets/135170060/1f07cfbf-ec11-4b3a-b929-874585be693b" width=750 height=350>
+<img src="https://github.com/cthitch137/PHYS250/assets/135170060/1f07cfbf-ec11-4b3a-b929-874585be693b" width=750 height=550>
 
 Despite knowing that the particle will start at the center of the indicated box, I placed a marker to show where the origin of the particle is. It's useful when the path of the particle becomes more chaotic which can be seen when adding more steps. The graph below shows what happens when the amount of steps increases to 1000 steps.
 
-<img src="https://github.com/cthitch137/PHYS250/assets/135170060/1976c76e-1dd8-44e6-b2a3-8a0f3977967b" width=750 height=350>
+<img src="https://github.com/cthitch137/PHYS250/assets/135170060/1976c76e-1dd8-44e6-b2a3-8a0f3977967b" width=750 height=550>
 
 # Animating Brownian Motion
 The last step is to now animate the motion of the particle to get a better idea of how the particle is moving within the box. Though we can see the path, along with where it started, it's still difficult to see where its going. This is especially true as we saw with the increased amount of steps. That being said, we can animate this motion by using certain imports.
