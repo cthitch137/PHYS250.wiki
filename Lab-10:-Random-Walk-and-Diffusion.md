@@ -410,6 +410,7 @@ rc('animation', html='jshtml')
 anim_walker
 ```
 
-https://github.com/cthitch137/PHYS250/assets/135170060/d81b1983-b4dc-49c3-a928-02bcdc023fac
+https://github.com/cthitch137/PHYS250/assets/135170060/3a105a89-f5b0-4968-b78f-f466a85a23c5
+
 
 This animation shows how random a particle's path can be. There are some aspects that could further enhance this model. Those aspects could be adding the other specific particles that our modelled particle is interacting with. If that were accomplished, then we could add other mediums like different gases as they have different densities. Overall this kind of modelling is important to understand since interactions between particles is something that helps us understand more about nature. Specifically, it could help with fields dealing with diffusion. This could be to decrease the amount of time it takes for drink mixes diffuse into water. In other fields like disease modelling, it could be something like determining how fast a disease could spread in a given area. There is a wide range of applications that this type of motion can be used for which is why this lab is important.
